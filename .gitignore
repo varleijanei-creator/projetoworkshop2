@@ -1,0 +1,69 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+dist-ssr/
+build/
+*.local
+
+# Variáveis de ambiente e segredos (NUNCA commitar)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor e IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+
+# Cache e temporários
+.cache/
+.temp/
+.tmp/
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Supabase CLI (dados locais)
+.supabase/
+
+# Arquivos sensíveis diversos
+*.pem
+*.key
+credentials.json
+service-account*.json
+classic.env
+token.env
+*token*.env
+
+# Pacotes e artefatos
+*.zip
+*.tar.gz
