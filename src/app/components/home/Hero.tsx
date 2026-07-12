@@ -2,27 +2,16 @@ import { Link } from "react-router";
 import { SectionMeta } from "../brand/SectionMeta";
 import { DotMatrix } from "../brand/DotMatrix";
 import { Marquee } from "../brand/Marquee";
-import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { MARCAS_CARROSSEL, type Motorcycle } from "../../data/motorcycles";
 
-const HERO_VIDEO_URL =
+const HERO_CARD_VIDEO_URL =
   "https://tnexlqmkowjdtlqqbxuh.supabase.co/storage/v1/object/public/Videos/Moto_com_rodas_girando_202607111535.mp4";
 
 export function Hero({ moto }: { moto?: Motorcycle }) {
   return (
     <section id="topo" className="relative bg-ink-900 text-white overflow-hidden">
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        src={HERO_VIDEO_URL}
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden
-      />
-      <div className="absolute inset-0 bg-ink-900/55" aria-hidden />
-      <DotMatrix className="absolute inset-0 z-[1] opacity-40" color="rgba(159,179,192,0.25)" size={14} />
-      <div className="relative z-10 mx-auto max-w-[1200px] px-400 pt-800 pb-700">
+      <DotMatrix className="absolute inset-0 opacity-40" color="rgba(159,179,192,0.25)" size={14} />
+      <div className="relative mx-auto max-w-[1200px] px-400 pt-800 pb-700">
         <div className="flex items-center justify-between mb-700">
           <SectionMeta className="text-acid-400">2026 / Edição 01</SectionMeta>
           <SectionMeta className="text-slate-300">SP · BR</SectionMeta>
@@ -44,10 +33,14 @@ export function Hero({ moto }: { moto?: Motorcycle }) {
           {moto && (
             <div className="border border-white/12 bg-ink-700/40 p-400">
               <div className="relative aspect-[4/3] overflow-hidden mb-400 bg-ink-900">
-                <ImageWithFallback
-                  src={moto.imagem}
-                  alt={`${moto.marca} ${moto.modelo}`}
+                <video
                   className="w-full h-full object-cover grayscale-[25%]"
+                  src={HERO_CARD_VIDEO_URL}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-label={`${moto.marca} ${moto.modelo}`}
                 />
                 <div className="absolute top-300 left-300 flex gap-200">
                   {moto.selo && (
@@ -86,7 +79,7 @@ export function Hero({ moto }: { moto?: Motorcycle }) {
         </div>
       </div>
 
-      <div className="relative z-10 border-t border-white/10 py-400">
+      <div className="relative border-t border-white/10 py-400">
         <Marquee items={MARCAS_CARROSSEL} />
       </div>
     </section>
